@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Password Checker</title>
+  <style>
+    body { background:#000; color:#0f0; font-family:monospace }
+  </style>
+</head>
+<body>
+
+<h2>Password Strength</h2>
+<input type="password" oninput="check(this.value)">
+<p id="result"></p>
+
+<script>
+function check(p) {
+  let score = 0;
+  if (p.length >= 8) score++;
+  if (/[A-Z]/.test(p)) score++;
+  if (/[0-9]/.test(p)) score++;
+  if (/[^A-Za-z0-9]/.test(p)) score++;
+
+  const levels = ["Very Weak", "Weak", "Okay", "Strong", "Very Strong"];
+  result.innerText = levels[score];
+}
+</script>
+
+</body>
+</html>
